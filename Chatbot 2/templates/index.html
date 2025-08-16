@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dual AI Chatbot - Intelligent Conversations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Dual AI Chatbot</h1>
+                        <p>Intelligent Conversations with Dual AI Approach</p>
+                    </div>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot" id="statusDot"></div>
+                    <span class="status-text" id="statusText">Connected</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Welcome message -->
+                    <div class="message bot-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-text">
+                                Hello! I'm your intelligent chatbot assistant. I use two AI approaches to understand and respond to your messages:
+                                <br><br>
+                                🤖 <strong>Regex Pattern Matching</strong> - Fast responses for common intents like greetings, thanks, and help requests
+                                <br>
+                                🧠 <strong>TF-IDF Similarity</strong> - Machine learning approach for complex topics and general knowledge
+                                <br><br>
+                                Ask me about technology, programming, AI, data science, or anything else!
+                            </div>
+                            <div class="message-meta">
+                                <span class="message-time">Just now</span>
+                                <span class="method-badge method-default">Welcome</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions" id="quickActions">
+                    <button class="quick-action-btn" data-message="Hello!">
+                        <i class="fas fa-hand-wave"></i>
+                        Say Hello
+                    </button>
+                    <button class="quick-action-btn" data-message="Tell me about Python programming">
+                        <i class="fab fa-python"></i>
+                        Python
+                    </button>
+                    <button class="quick-action-btn" data-message="What is machine learning?">
+                        <i class="fas fa-brain"></i>
+                        Machine Learning
+                    </button>
+                    <button class="quick-action-btn" data-message="Help me understand web development">
+                        <i class="fas fa-code"></i>
+                        Web Dev
+                    </button>
+                </div>
+
+                <!-- Input Area -->
+                <div class="chat-input-container">
+                    <div class="input-wrapper">
+                        <div class="input-field">
+                            <textarea 
+                                id="messageInput" 
+                                placeholder="Type your message here..."
+                                rows="1"
+                                maxlength="500"
+                            ></textarea>
+                            <div class="input-actions">
+                                <div class="char-counter">
+                                    <span id="charCount">0</span>/500
+                                </div>
+                                <button class="send-btn" id="sendBtn" disabled>
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" id="typingIndicator">
+            <div class="typing-dots">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+            <span class="typing-text">AI is thinking...</span>
+        </div>
+
+        <!-- Error Modal -->
+        <div class="modal-overlay" id="errorModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Connection Error</h3>
+                    <button class="modal-close" id="closeModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p id="errorMessage">Unable to connect to the chatbot server.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="retryBtn">Retry</button>
+                    <button class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+</body>
+</html>
